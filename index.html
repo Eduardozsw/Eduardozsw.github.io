@@ -96,7 +96,7 @@ h2 { font-size: var(--step-title); margin-bottom: 1.5rem; }
 
 <header class="top" id="top">
   <h1 class="display" data-reveal>Carlos Eduardo</h1>
-  <p class="top__role" data-reveal style="--i:1">Software engineer and computer science student in João Pessoa, Brazil. I build software that shows its sources.</p>
+  <p class="top__role" data-reveal style="--i:1">Software engineer and computer science student in João Pessoa, Brazil.</p>
   <p class="top__links" data-reveal style="--i:2">
     <a class="link" href="mailto:eduardpc303@gmail.com">Email</a>
     <a class="link" href="https://github.com/Eduardozsw">GitHub</a>
@@ -113,13 +113,18 @@ h2 { font-size: var(--step-title); margin-bottom: 1.5rem; }
 <main>
 <section class="about" id="about" aria-labelledby="about-h">
   <h2 class="display" id="about-h" data-reveal>About</h2>
-  <p data-reveal style="--i:1">I’m Carlos. At <a class="hl" href="#exp-unimed">Unimed</a> I led the rebuild of a legacy internal system; before that I worked across the stack on Leadshot, a lead-generation app that reached <a class="hl hl--strong" href="#exp-cx">beta with five companies</a>. I study computer science at UNIPÊ, in João Pessoa.</p>
-  <p data-reveal style="--i:2">On my own time I build with one rule: nothing gets said without a source. My career agent won’t write a resume line it <a class="hl" href="#quilha">can’t trace to real work</a>; my tax timeline cites <a class="hl" href="#gov-eye">the official gazette</a>; my investments server <a class="hl hl--strong" href="#mymoney">never says buy or sell</a>.</p>
+  <p data-reveal style="--i:1">I’m Carlos. I started programming at 14, making games, mostly because I wanted to know how the ones I played worked. That curiosity stuck: I still learn best by building something, seeing where it falls short and doing it better the next time.</p>
+  <p data-reveal style="--i:2">These days I try to build things that help people. I’m cofounding <a class="hl" href="#exp-catenary">Catenary</a>; before that I worked at <a class="hl" href="#exp-unimed">Unimed</a> and on Leadshot, and I study computer science at UNIPÊ, in João Pessoa.</p>
 </section>
 
 <section id="experience" aria-labelledby="exp-h">
   <h2 class="display" id="exp-h" data-reveal>Experience</h2>
   <ol class="entries">
+    <li id="exp-catenary" data-reveal>
+      <div class="entry__head"><h3 class="entry__name display">Catenary</h3><span class="entry__when">Oct 2026 – now</span></div>
+      <p class="entry__role">Cofounder, software engineer</p>
+      <p class="entry__desc">A desktop IDE where coding agents like Claude Code and Codex work side by side, with 28k downloads and paying users. I shipped the flow that turns a GitHub issue into an isolated git worktree with an agent already working on it, and the view that reads and updates issues and pull requests (Electron, TypeScript, React).</p>
+    </li>
     <li id="exp-unimed" data-reveal>
       <div class="entry__head"><h3 class="entry__name display">Unimed</h3><span class="entry__when">Aug – Nov 2026</span></div>
       <p class="entry__role">Software engineer intern</p>
@@ -145,6 +150,11 @@ h2 { font-size: var(--step-title); margin-bottom: 1.5rem; }
       <div class="entry__head"><h3 class="entry__name display">Quilha</h3><a class="link entry__when" href="https://github.com/Eduardozsw/Quilha">GitHub</a></div>
       <p class="entry__desc">A local career agent. It scores job posts against what you can prove, writes resumes only from facts in your own notes, and tracks applications from your inbox.</p>
       <p class="entry__stack">Python · FastAPI · LiteLLM · MCP · Tauri and React · Typst</p>
+    </li>
+    <li id="doc-agent" data-reveal>
+      <div class="entry__head"><h3 class="entry__name display">Doc-Agent</h3><a class="link entry__when" href="https://github.com/Eduardozsw/doc-qa-agent">GitHub</a></div>
+      <p class="entry__desc">Answers questions over documents with hybrid retrieval (RRF), query expansion and LLM reranking, and checks every citation in the answer against the source.</p>
+      <p class="entry__stack">Python · FastAPI · PostgreSQL and pgvector · Redis · OpenAI</p>
     </li>
     <li id="gov-eye" data-reveal>
       <div class="entry__head"><h3 class="entry__name display">gov-eye</h3><span class="entry__when">Private, ask for access</span></div>
