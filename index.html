@@ -5,89 +5,77 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carlos Eduardo, software engineer</title>
 <meta name="description" content="Carlos Eduardo, software engineer in João Pessoa, Brazil. Builds tools that show their sources.">
-<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #e8e8e3;
-  --surface: #dcdcd6;
-  --ink: #181715;
-  --muted: #55544e;
-  --accent: #bfb21a;
-  --accent-soft: #ddd57a;
+  --bg: #f7f6f2;
+  --surface: #fcfbf8;
+  --ink: #1b1a18;
+  --text: #45423d;
+  --muted: #66635c;
+  --line: #d8d4cb;
+  --accent: #5f6b2e;
 
-  --font-display: "Big Shoulders", "Arial Narrow", sans-serif;
-  --font-text: "Public Sans", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
 
+  --step-xs: 0.8125rem;
   --step-small: 0.9375rem;
-  --step-body: 1.0625rem;
-  --step-title: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
-  --step-name: clamp(3.25rem, 2rem + 6vw, 5rem);
+  --step-button: 0.875rem;
+  --step-body: 1rem;
+  --step-name: clamp(2rem, 1.7rem + 1.2vw, 2.5rem);
 
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --t-hover: 180ms;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-text); font-size: var(--step-body); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-text); font-size: var(--step-body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ul, ol { margin: 0; }
 ul[class], ol[class] { padding: 0; list-style: none; }
-button, input { font: inherit; color: inherit; }
-button { background: none; border: 0; padding: 0; cursor: pointer; }
 a { color: inherit; }
-::selection { background: var(--accent); color: var(--ink); }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
-.display { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.005em; line-height: 0.9; }
-.link { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 0.07em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color var(--t-hover) ease; }
-@media (hover: hover) and (pointer: fine) { .link:hover { text-decoration-color: currentColor; } }
-.muted { color: var(--muted); }
+.link { color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; text-decoration-color: var(--line); transition: text-decoration-color var(--t-hover) ease; }
+@media (hover: hover) and (pointer: fine) { .link:hover { text-decoration-color: var(--accent); } }
 
-.page { max-width: 42.5rem; margin: 0 auto; padding: clamp(3rem, 8vw, 5.5rem) 1.25rem clamp(3rem, 6vw, 4.5rem); }
-section { margin-top: clamp(4rem, 9vw, 5.5rem); }
-h2 { font-size: var(--step-title); margin-bottom: 1.5rem; }
+.page { max-width: 40rem; margin: 0 auto; padding: clamp(3rem, 10vw, 6rem) 1.25rem clamp(3rem, 8vw, 4rem); }
+section { margin-top: clamp(4rem, 10vw, 6rem); }
+h2 { font-family: var(--font-mono); font-size: var(--step-xs); font-weight: 400; color: var(--muted); text-transform: lowercase; margin-bottom: 1.5rem; }
 
 /* header */
-.top h1 { font-size: var(--step-name); }
-.top__role { margin-top: 1rem; }
-.top__links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 1.25rem; }
-.top__links a { display: inline-block; padding-block: 0.25rem; }
-.top__nav { display: flex; gap: 1.25rem; margin-top: 2.5rem; font-weight: 600; }
-.top__nav a { text-decoration: none; transition: color var(--t-hover) ease; }
-@media (hover: hover) and (pointer: fine) { .top__nav a:hover { color: var(--muted); } }
-
-/* about */
-.about p + p { margin-top: 1rem; }
-.hl { background: var(--accent-soft); padding: 0 0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; text-decoration: none; transition: background-color var(--t-hover) ease, color var(--t-hover) ease; }
-.hl--strong { background: var(--accent); }
-@media (hover: hover) and (pointer: fine) { a.hl:hover { background: var(--ink); color: var(--bg); } }
+.top h1 { font-size: var(--step-name); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); }
+.top__role { margin-top: 0.5rem; color: var(--muted); }
+.top__intro { margin-top: 1.5rem; }
+.top__links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; height: 2.25rem; padding: 0 0.875rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: var(--step-button); font-weight: 500; text-decoration: none; transition: border-color var(--t-hover) ease, background-color var(--t-hover) ease; }
+.btn svg { width: 14px; height: 14px; flex: none; }
+.btn:focus-visible { border-radius: 999px; }
+@media (hover: hover) and (pointer: fine) { .btn:hover { border-color: var(--accent); background: #fff; } }
+main > section:first-child { margin-top: clamp(4rem, 8vw, 5rem); }
 
 /* experience and projects */
 .entries > li + li { margin-top: 2rem; }
-.entry__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-.entry__name { font-size: 1.5rem; }
-.entry__when { font-size: var(--step-small); color: var(--muted); font-variant-numeric: tabular-nums; }
-.entry__role { font-weight: 600; margin-top: 0.4rem; }
-.entry__desc { margin-top: 0.35rem; }
-.entry__stack { margin-top: 0.4rem; font-size: var(--step-small); color: var(--muted); }
-
+.entry__head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem; flex-wrap: wrap; }
+.entry__name { font-size: var(--step-body); font-weight: 600; color: var(--ink); }
+.entry__when { font-family: var(--font-mono); font-size: var(--step-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
+.entry__role { margin-top: 0.125rem; font-size: var(--step-small); color: var(--muted); }
+.entry__meta { margin-top: 0.25rem; font-family: var(--font-mono); font-size: var(--step-xs); color: var(--muted); }
+.entry__prize { color: var(--accent); }
+.entry__desc { margin-top: 0.5rem; font-size: var(--step-small); }
+.entry__stack { margin-top: 0.5rem; font-family: var(--font-mono); font-size: var(--step-xs); color: var(--muted); }
 
 /* contact */
-.contact__list li + li { margin-top: 0.35rem; }
+.contact__list { font-size: var(--step-small); }
+.contact__list li + li { margin-top: 0.25rem; }
 .contact__list a { display: inline-block; padding-block: 0.2rem; }
-.foot { margin-top: clamp(4rem, 9vw, 5.5rem); font-size: var(--step-small); color: var(--muted); }
+.foot { margin-top: clamp(4rem, 10vw, 6rem); font-family: var(--font-mono); font-size: var(--step-xs); color: var(--muted); }
 
-/* motion */
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease-out), transform 800ms var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
-  .js [data-reveal].is-in { opacity: 1; transform: none; }
-}
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 1ms !important; animation: none !important; }
+  *, *::before, *::after { transition-duration: 1ms !important; }
 }
 </style>
 </head>
@@ -95,113 +83,88 @@ h2 { font-size: var(--step-title); margin-bottom: 1.5rem; }
 <div class="page">
 
 <header class="top" id="top">
-  <h1 class="display" data-reveal>Carlos Eduardo</h1>
-  <p class="top__role" data-reveal style="--i:1">Software engineer and computer science student in João Pessoa, Brazil.</p>
-  <p class="top__links" data-reveal style="--i:2">
-    <a class="link" href="mailto:eduardpc303@gmail.com">Email</a>
-    <a class="link" href="https://github.com/Eduardozsw">GitHub</a>
-    <a class="link" href="https://linkedin.com/in/carloseduardossm">LinkedIn</a>
-    <a class="link" href="resume.pdf">Resume (PDF)</a>
+  <h1>Carlos Eduardo</h1>
+  <p class="top__role">Software engineer</p>
+  <p class="top__intro">Computer science student at UFPB, in João Pessoa, Brazil. From moving about 40,000 medical prescriptions a year to qualified e-signatures at <a class="link" href="#exp-unimed">Unimed</a> to helping develop and train the computer vision models that inspect fabric around the clock in textile mills at <a class="link" href="#exp-apollo">Apollo</a>, I’ve shipped work that runs in production. Cofounder of <a class="link" href="#exp-catenary">Catenary</a>, an IDE for coding agents with 28k downloads, and third place at <a class="link" href="#rastro">Hack IA Brasil</a>.</p>
+  <p class="top__links">
+    <a class="btn" href="mailto:eduardpc303@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+    <a class="btn" href="https://github.com/Eduardozsw" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+    <a class="btn" href="https://linkedin.com/in/carloseduardossm" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
   </p>
-  <nav class="top__nav" aria-label="Sections" data-reveal style="--i:3">
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-  </nav>
 </header>
 
 <main>
-<section class="about" id="about" aria-labelledby="about-h">
-  <h2 class="display" id="about-h" data-reveal>About</h2>
-  <p data-reveal style="--i:1">I’m Carlos. I started programming at 14, making games, mostly because I wanted to know how the ones I played worked. That curiosity stuck: I still learn best by building something, seeing where it falls short and doing it better the next time.</p>
-  <p data-reveal style="--i:2">These days I try to build things that help people. I’m cofounding <a class="hl" href="#exp-catenary">Catenary</a>; before that I worked at <a class="hl" href="#exp-unimed">Unimed</a> and on Leadshot, and I study computer science at UNIPÊ, in João Pessoa.</p>
-</section>
 
 <section id="experience" aria-labelledby="exp-h">
-  <h2 class="display" id="exp-h" data-reveal>Experience</h2>
+  <h2 id="exp-h">Experience</h2>
   <ol class="entries">
-    <li id="exp-catenary" data-reveal>
-      <div class="entry__head"><h3 class="entry__name display">Catenary</h3><span class="entry__when">Oct 2026 – now</span></div>
+    <li id="exp-apollo">
+      <div class="entry__head"><h3 class="entry__name">Apollo Solutions</h3><span class="entry__when">Nov 2026 – now</span></div>
+      <p class="entry__role">Machine learning intern, computer vision</p>
+      <p class="entry__desc">Apollo builds computer vision for industry; its main product, Apollo Quality, inspects fabric 24/7 on real textile production lines, catching and classifying more than 20 types of defect without stopping the line. I help develop and train its defect-detection models, and I’m working on quantizing them so they run on less powerful hardware. I also made the inspection pipeline register every production order, not only the ones with defects.</p>
+      <p class="entry__stack">Python · PyTorch · OpenCV · FastAPI · Pydantic · SQLAlchemy</p>
+    </li>
+    <li id="exp-catenary">
+      <div class="entry__head"><h3 class="entry__name">Catenary</h3><span class="entry__when">Oct 2026 – now</span></div>
       <p class="entry__role">Cofounder, software engineer</p>
-      <p class="entry__desc">A desktop IDE where coding agents like Claude Code and Codex work side by side, with 28k downloads and paying users. I shipped the flow that turns a GitHub issue into an isolated git worktree with an agent already working on it, and the view that reads and updates issues and pull requests (Electron, TypeScript, React).</p>
+      <p class="entry__desc">A desktop IDE where coding agents like Claude Code, Codex and Antigravity work side by side, with 28k downloads, 800 users on the latest version and paying Pro subscribers. I built the button that starts a session from a GitHub issue or pull request: it creates an isolated git worktree and opens an agent with the issue as its first prompt. I also built the Tasks view, which reads and updates issues and pull requests through the GitHub CLI from Electron’s main process, the sidebar meter that shows how much of each agent’s plan is left, and a redesign shipped as four stacked PRs (design tokens, side navigation, search, panels). I work the way the product is meant to be used: agents implement from the issue, and I set scope and design, review and test.</p>
+      <p class="entry__stack">Electron · TypeScript · React · Node.js · git worktrees · GitHub CLI</p>
     </li>
-    <li id="exp-unimed" data-reveal>
-      <div class="entry__head"><h3 class="entry__name display">Unimed</h3><span class="entry__when">Aug – Nov 2026</span></div>
+    <li id="exp-unimed">
+      <div class="entry__head"><h3 class="entry__name">Unimed</h3><span class="entry__when">Aug – Nov 2026</span></div>
       <p class="entry__role">Software engineer intern</p>
-      <p class="entry__desc">Led the rebuild of a legacy internal system on NestJS, Vite and PostgreSQL to cut maintenance work, and added metrics that show where the sector’s operations get stuck. Separately, integrated an external digital-signature API so issued medical prescriptions are harder to forge.</p>
+      <p class="entry__desc">Built a real-time queue platform to replace the legacy tool that only called ticket numbers at the doctors’ service desk: the kiosk, the TV call panel and the manager dashboard update from the same Socket.IO events, with per-desk metrics aggregated in the backend and access by role and desk. Moved the signing of medical prescriptions (PAdES / ICP-Brasil, about 3,500 a month) from an in-house service to an external qualified e-signature API, keeping the legacy endpoints compatible, and built the Angular admin screens that monitor signed documents. Traced production data issues in scheduling and telehealth to their root cause, including a race condition that let patients book the same slot twice.</p>
+      <p class="entry__stack">TypeScript · NestJS · Socket.IO · Prisma · PostgreSQL · Java · Spring Boot · OpenFeign · JPA · Oracle · Angular</p>
     </li>
-    <li id="exp-cx" data-reveal>
-      <div class="entry__head"><h3 class="entry__name display">CX Enterprise</h3><span class="entry__when">Jan – Sep 2026</span></div>
+    <li id="exp-cx">
+      <div class="entry__head"><h3 class="entry__name">CX Enterprise</h3><span class="entry__when">Jan – Sep 2026</span></div>
       <p class="entry__role">Software engineer</p>
-      <p class="entry__desc">Full stack on Leadshot, a B2B lead-generation app (Next.js, FastAPI). I joined before beta, rebuilt the front-end to fix broken navigation and sign-in, and shipped email two-factor auth with SendGrid. It reached beta with five companies.</p>
+      <p class="entry__desc">Full stack on Leadshot, a B2B lead-generation app. I joined before beta and led a full rewrite of the Next.js front-end, fixing the critical bugs in navigation and sign-in. Then I shipped email two-factor authentication end to end: codes issued and checked in FastAPI, stored in PostgreSQL and delivered through Twilio SendGrid, all running in Docker. The product reached beta with five companies and 25+ active users.</p>
+      <p class="entry__stack">Next.js · React · FastAPI · Python · PostgreSQL · Docker · Twilio SendGrid</p>
     </li>
-    <li id="exp-trilha" data-reveal>
-      <div class="entry__head"><h3 class="entry__name display">Trilha</h3><span class="entry__when">Aug – Dec 2025</span></div>
+    <li id="exp-trilha">
+      <div class="entry__head"><h3 class="entry__name">Trilha</h3><span class="entry__when">Aug – Dec 2025</span></div>
       <p class="entry__role">Software engineer, student program</p>
-      <p class="entry__desc">Built an activity platform from scratch: students form groups and hand in work, professors follow every delivery from a dashboard. Next.js 15 in front, Go (Fiber) behind, JWT and OAuth2, a documented OpenAPI.</p>
+      <p class="entry__desc">Built an activity platform from scratch, used by classes of about 25 students: students form groups and hand in work, and professors follow every delivery from a dashboard. I wrote the REST API in Go with Fiber, with sign-in through JWT and OAuth2, data in SQLite and every endpoint documented in Swagger/OpenAPI, behind a Next.js front-end.</p>
+      <p class="entry__stack">Go · Fiber · JWT · OAuth2 · SQLite · Swagger/OpenAPI · Next.js</p>
+    </li>
+  </ol>
+</section>
+
+<section id="recognition" aria-labelledby="recog-h">
+  <h2 id="recog-h">Recognition</h2>
+  <ol class="entries">
+    <li id="rastro">
+      <div class="entry__head"><h3 class="entry__name">Rastro</h3><span class="entry__when"><a class="link" href="https://github.com/Marcus-Vin/rastro">GitHub</a> · <a class="link" href="https://rastro-hackia.streamlit.app">Demo</a></span></div>
+      <p class="entry__meta"><span class="entry__prize">3rd place</span> · Hack IA Brasil, Security track · Nov 2026</p>
+      <p class="entry__desc">Police fraud reports arrive as free text, so victims of the same scam rarely get connected. Rastro has Claude read each report into structured fields, and code checks that every account, Pix key and phone it extracted appears in the report itself before it counts. Victims who paid the same destinations become a network, with fuzzy matching on identifiers and guards that block namesakes, mismatched CPFs and generic keys. From that network, a simulated COAF report points to the central account no victim mentioned; bank statements unlock only with a judge’s Ed25519 signature, and every step goes into a hash-chained audit log. I built the report reading and the excerpt check. Synthetic data, team of four.</p>
+      <p class="entry__stack">Python · Claude API · Pydantic · RapidFuzz · fastembed · NetworkX · Ed25519 · Streamlit</p>
     </li>
   </ol>
 </section>
 
 <section id="projects" aria-labelledby="work-h">
-  <h2 class="display" id="work-h" data-reveal>Projects</h2>
+  <h2 id="work-h">Projects</h2>
   <ol class="entries">
-    <li id="quilha" data-reveal>
-      <div class="entry__head"><h3 class="entry__name display">Quilha</h3><a class="link entry__when" href="https://github.com/Eduardozsw/Quilha">GitHub</a></div>
-      <p class="entry__desc">A local career agent. It scores job posts against what you can prove, writes resumes only from facts in your own notes, and tracks applications from your inbox.</p>
-      <p class="entry__stack">Python · FastAPI · LiteLLM · MCP · Tauri and React · Typst</p>
-    </li>
-    <li id="doc-agent" data-reveal>
-      <div class="entry__head"><h3 class="entry__name display">Doc-Agent</h3><a class="link entry__when" href="https://github.com/Eduardozsw/doc-qa-agent">GitHub</a></div>
-      <p class="entry__desc">Answers questions over documents with hybrid retrieval (RRF), query expansion and LLM reranking, and checks every citation in the answer against the source.</p>
-      <p class="entry__stack">Python · FastAPI · PostgreSQL and pgvector · Redis · OpenAI</p>
-    </li>
-    <li id="gov-eye" data-reveal>
-      <div class="entry__head"><h3 class="entry__name display">gov-eye</h3><span class="entry__when">Private, ask for access</span></div>
-      <p class="entry__desc">A verifiable timeline of Brazilian federal taxes and policy: what changed, why, who signed it, and the official document behind it. Nothing goes live without two reviews.</p>
-      <p class="entry__stack">Python · SQLite · Next.js · Diário Oficial data</p>
-    </li>
-    <li id="bem-te-vi" data-reveal>
-      <div class="entry__head"><h3 class="entry__name display">bem-te-vi</h3><a class="link entry__when" href="https://github.com/Eduardozsw/Bem-te-vi">GitHub</a></div>
-      <p class="entry__desc">A news assistant that reads my newsletters and RSS feeds, scores each story with an LLM, merges duplicates across sources and sends a daily digest to Telegram. Runs free on a scheduled GitHub Action.</p>
-      <p class="entry__stack">Python · LiteLLM · Gmail API · Telegram · GitHub Actions</p>
-    </li>
-    <li id="mymoney" data-reveal>
-      <div class="entry__head"><h3 class="entry__name display">MyMoney</h3><span class="entry__when">In progress</span></div>
-      <p class="entry__desc">A self-hosted MCP server that connects my investments to news and macro indicators and explains which assets each event touches, and how. It never says buy or sell; a test suite checks that.</p>
-      <p class="entry__stack">Python · MCP · Pydantic · Pluggy · Central Bank API</p>
+    <li id="quilha">
+      <div class="entry__head"><h3 class="entry__name">Quilha</h3><a class="link entry__when" href="https://github.com/Eduardozsw/Quilha">GitHub</a></div>
+      <p class="entry__desc">A local career agent. It reads a Markdown vault of facts about you, collects job posts from Greenhouse, Lever and Gupy, scores each one against the skills you can prove, writes resumes in Portuguese and English from those facts only, and matches recruiting emails from Gmail or IMAP to the right application. The model only reads and drafts: the score is computed in code, and a resume bullet that cites a fact outside the selection is dropped before it is saved. It ships as a Tauri desktop app for Linux, Windows and macOS and as an MCP server with 18 tools for Claude Code and Cursor, with 983 tests running on all three systems in CI.</p>
+      <p class="entry__stack">Python · FastAPI · LiteLLM · MCP · Typer · Typst · Tauri · React · pytest · GitHub Actions</p>
     </li>
   </ol>
 </section>
 
-
 <section id="contact" aria-labelledby="contact-h">
-  <h2 class="display" id="contact-h" data-reveal>Contact</h2>
-  <ul class="contact__list" data-reveal style="--i:1">
+  <h2 id="contact-h">Contact</h2>
+  <ul class="contact__list">
     <li><a class="link" href="mailto:eduardpc303@gmail.com">eduardpc303@gmail.com</a></li>
     <li><a class="link" href="https://github.com/Eduardozsw">github.com/Eduardozsw</a></li>
     <li><a class="link" href="https://linkedin.com/in/carloseduardossm">linkedin.com/in/carloseduardossm</a></li>
-    <li><a class="link" href="resume.pdf">Resume (PDF)</a></li>
   </ul>
 </section>
 </main>
 
 <footer class="foot">João Pessoa, Brazil · 2026</footer>
 </div>
-
-<script>
-(() => {
-  const targets = document.querySelectorAll('[data-reveal]');
-  if (!('IntersectionObserver' in window)) { targets.forEach((el) => el.classList.add('is-in')); return; }
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
-  targets.forEach((el) => io.observe(el));
-  addEventListener('load', () => setTimeout(() => targets.forEach((el) => {
-    const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('is-in');
-  }), 2500));
-})();
-
-</script>
 </body>
 </html>

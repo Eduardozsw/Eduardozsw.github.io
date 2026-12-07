@@ -21,27 +21,37 @@ What we avoid, taken from luiz826.github.io and from generic templates:
 - "Get in Touch" / "View Projects" CTA buttons, or a navbar with many links.
 - Bold metrics scattered through paragraphs.
 
-## Signature: a sheet of paper on crumpled paper
+## Signature: plain and calm
 
-(An Xbox 360 dashboard direction was tried and dropped: it looked dated.)
+(An Xbox 360 dashboard direction looked dated, and a condensed uppercase display face with highlighter links
+looked aggressive. Both were dropped. giorgionicolas.com and ttiago.com are the bar for calm.)
 
-- Background: a crumpled-paper texture, fixed.
-- One off-white sheet centered on top (max ~680px), with soft paper shadows. The page scrolls down the sheet.
-- Carlos's Xbox avatar as a polaroid taped to the top corner of the sheet, slightly rotated.
-- Type: Instrument Serif for the name and section titles, IBM Plex Sans for body, IBM Plex Mono for section
-  numbers, dates, stacks and links rows. Accent: olive green taken from the avatar's hoodie.
-- Sections: 01 About, 02 Experience, 03 Projects, with a small anchor row (about · experience · projects).
+- Background: a warm off-white (#f7f6f2), no texture. One column of 640px. No avatar.
+- Type: Geist for everything, Geist Mono for section labels, dates and stacks. (IBM Plex was
+  tried and read as corporate; its slab-serif mono stood out.)
+  The name is the only large text (40px, weight 600, sentence case). No uppercase or condensed display faces.
+- Color: ink for names, a softer ink for paragraphs, warm gray for meta. Olive green only on link hover and
+  focus.
+- Links: a thin underline. No highlighter backgrounds.
+- The top holds the name, "Software engineer", one intro paragraph with no label (like giorgionicolas.com), then
+  Email · GitHub · LinkedIn as pill buttons with small inline SVG icons. No anchor row.
+- Sections: Experience, Recognition, Projects, Contact, each under a small lowercase mono label. Experience starts
+  80px below the buttons; the others are 96px apart.
 
 The theme is a skin, never a gate: all content is readable on first paint, no intro animation, no JS needed.
 
 ## Content
 
 - English only.
-- Each entry: title, place, dates, and one or two sentences on what was built and what changed because of it.
-  Concrete numbers only when they're real ("in beta with 5 companies").
-- Projects (in this order unless decided otherwise): **Quilha**, **gov-eye**, **bem-te-vi**, **MyMoney**.
-  Each has a link, one sentence, and the stack.
-- Contact: email, GitHub, LinkedIn, resume PDF. Nothing else.
+- Every entry ends with a mono stack line, with only technologies the code really uses. Concrete numbers only
+  when they're real ("in beta with 5 companies").
+- Experience: title, place, dates, role, and a full description: what Carlos built, how it works and what
+  changed because of it. Same depth as Recognition and Projects.
+- Recognition: awards live here, not in Projects. Placement in the accent color, then event, track and date;
+  a full description (the problem, how it works, Carlos's part) and links to the code and demo. Now: **Rastro**.
+- Projects: only **Quilha**, unless decided otherwise. A full description (what it does, how it works, what
+  makes it trustworthy) and a link.
+- Contact: email, GitHub, LinkedIn. Nothing else.
 
 ## Banned
 
