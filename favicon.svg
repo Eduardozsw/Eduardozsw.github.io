@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    circle { fill: #1b1a18; }
+    @media (prefers-color-scheme: dark) { circle { fill: #f7f6f2; } }
+  </style>
+  <circle cx="21.3" cy="4" r="3"/>
+  <circle cx="18" cy="24.9" r="2.5"/>
+  <circle cx="10.7" cy="28" r="2.5"/>
+</svg>
